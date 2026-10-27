@@ -48,9 +48,9 @@ export default function About() {
         {/* Copy */}
         <Reveal delay={0.1} className="order-2">
           <p className="text-lg leading-relaxed text-muted">
-            I&apos;m a full stack engineer who likes shipping things people
-            actually use. Over the last 4+ years I took a regulated fintech
-            platform from an empty repo to the App Store.
+            I&apos;m a software engineer who likes shipping things people
+            actually use. Over the last 4+ years I took a FINTRAC-registered
+            fintech platform from an empty repo to the App Store.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-muted">
             When I&apos;m not building, you&apos;ll find me somewhere around Calgary

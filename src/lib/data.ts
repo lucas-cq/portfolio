@@ -1,15 +1,13 @@
 export const profile = {
   name: "Lucas Cummings",
   handle: "lucasCummings",
-  role: "Full Stack Engineer",
-  subRole: "Fintech & Web",
+  role: "Software Engineer",
   location: "Calgary, AB",
   email: "lucas.cummings024@gmail.com",
   phone: "(368) 399-1591",
   availability: "Open to roles in Calgary or fully remote across Canada",
-  tagline: "A modern website built by a web developer.",
   summary:
-    "My work runs the full stack: architecture, APIs, cloud, security, and release, all of it on a regulated Canadian fintech platform. Day to day that means TypeScript, Node.js, React, and PostgreSQL on Google Cloud, with real CI/CD and automated testing. I also ship production Gen AI with the OpenAI API and develop with Claude Code daily.",
+    "I ship TypeScript, Node.js, and React products to production. I owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, and shipped a production OpenAI LLM integration. I'm comfortable working directly with clients and non-technical stakeholders.",
 };
 
 export const socials = [
@@ -31,48 +29,70 @@ export type SkillGroup = {
   items: string[];
 };
 
-// Mirrors the four groups on the resume.
+// Mirrors the resume's groups, ordered so each row of the grid holds
+// similarly sized cards (large row first, then the shorter ones).
 export const skills: SkillGroup[] = [
+  {
+    key: "cloud-devops",
+    label: "Cloud & DevOps",
+    items: [
+      "Google Cloud Platform",
+      "Cloud Functions",
+      "Vercel",
+      "Linux",
+      "Cloudflare",
+      "DNS",
+      "CI/CD",
+      "Git / GitHub",
+      "Vitest",
+    ],
+  },
+  {
+    key: "fintech-compliance",
+    label: "Fintech & Compliance",
+    items: [
+      "FINTRAC MSB compliance",
+      "KYC/AML (Sumsub)",
+      "Interac e-Transfer",
+      "payment reconciliation",
+      "2FA",
+      "encryption",
+      "audit trails",
+    ],
+  },
+  {
+    key: "ai",
+    label: "AI",
+    items: [
+      "OpenAI API (production)",
+      "LLM classification",
+      "structured output",
+      "AI evaluation",
+      "Claude Code",
+    ],
+  },
+  {
+    key: "backend-data",
+    label: "Backend & Data",
+    items: [
+      "Node.js",
+      "REST APIs",
+      "webhooks",
+      "PostgreSQL",
+      "database schema design",
+      "Drizzle ORM",
+      "Firebase",
+    ],
+  },
   {
     key: "languages",
     label: "Languages",
-    items: ["TypeScript", "JavaScript (ES6+)", "SQL", "Dart"],
+    items: ["TypeScript", "JavaScript", "SQL", "Dart"],
   },
   {
-    key: "frameworks-cloud",
-    label: "Frameworks & Cloud",
-    items: [
-      "React",
-      "Next.js",
-      "Node.js",
-      "Flutter",
-      "Google Cloud Platform",
-      "Firebase",
-      "REST APIs",
-    ],
-  },
-  {
-    key: "data-delivery",
-    label: "Data & Delivery",
-    items: [
-      "PostgreSQL",
-      "schema design",
-      "query optimization",
-      "Git / GitHub",
-      "CI/CD",
-      "Jest",
-    ],
-  },
-  {
-    key: "fintech-ai",
-    label: "Fintech & AI",
-    items: [
-      "KYC/AML (Sumsub)",
-      "2FA / MFA",
-      "end-to-end encryption",
-      "OpenAI API (production)",
-      "Claude Code",
-    ],
+    key: "frontend-mobile",
+    label: "Frontend & Mobile",
+    items: ["React", "Next.js", "Flutter (iOS, Android, web)"],
   },
 ];
 
@@ -93,50 +113,50 @@ export const projects: Project[] = [
     year: "2024–2026",
     featured: true,
     description:
-      "A regulated Canadian international remittance platform, shipped to iOS, Android, and web from a single Flutter codebase. I owned the full lifecycle, from solution design and estimation through deployment, production monitoring, and iteration.",
+      "A FINTRAC-registered Canadian money services business shipped to iOS, Android, and web from one Flutter codebase. I owned the platform end to end, from solution design and estimation through deployment, production monitoring, and iteration.",
     highlights: [
-      "Built the transaction reconciliation engine for Interac e-Transfer where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling, and partial-match resolution against live money movement.",
-      "Architected the PostgreSQL data layer on a serverless Google Cloud and Firebase backend (Cloud Functions, Auth, FCM), supporting real-time transaction state and auditable records for compliance review.",
-      "Built a full KYC/AML onboarding pipeline via Sumsub, plus 2FA and end-to-end encryption, to meet Canadian financial regulatory requirements.",
-      "Shipped to iOS, Android, and web from a single codebase, including release management, store submissions, and post-release troubleshooting.",
+      "Built the Interac e-Transfer reconciliation engine where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling, and partial-match resolution against live money movement.",
+      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, encryption, and audit records kept for FINTRAC compliance review.",
+      "Designed the PostgreSQL schemas and data layer on a serverless GCP and Firebase backend (Cloud Functions, Auth, FCM) to track real-time transaction state.",
+      "Caught and fixed a silent payment-matching bug in AI-generated code: a regex that failed to mark e-Transfers as paid when the memo had extra text.",
     ],
-    stack: ["Flutter", "Node.js", "TypeScript", "PostgreSQL", "Firebase", "GCP", "Sumsub"],
+    stack: ["TypeScript", "Node.js", "PostgreSQL", "Flutter", "GCP", "Firebase", "Sumsub"],
+  },
+  {
+    name: "Bank Statement Review Tool",
+    category: "AI · Data",
+    year: "2026",
+    description:
+      "A review tool that flags large deposits and uses an LLM with schema-validated structured output to categorize them, routing invalid or low-confidence results to human review.",
+    highlights: [
+      "Append-only schema giving an auditable history of AI suggestions and reviewer decisions",
+      "Idempotent ingestion, a concurrency test, and an evaluation harness for AI accuracy",
+    ],
+    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "OpenAI API"],
+  },
+  {
+    name: "D-MAC Life Safety",
+    category: "Client · Web",
+    year: "2026",
+    description:
+      "A marketing site for a Calgary fire, life safety, and security contractor, built and deployed working directly with the owner through review rounds.",
+    highlights: [
+      "Scoped and iterated directly with a non-technical owner",
+      "Shipped on Vercel",
+    ],
+    stack: ["Next.js", "TypeScript", "Vercel"],
   },
   {
     name: "AI Lead Classifier",
-    category: "Gen AI · Automation",
+    category: "AI · Automation",
     year: "2023",
     description:
-      "A production Gen AI integration: a Node.js service on the OpenAI API that classifies and filters inbound HubSpot leads, removing 100% of manual lead review for the sales team.",
+      "A production AI integration: a Node.js service on the OpenAI API that classifies and filters every inbound HubSpot lead, removing 100% of manual lead review for the sales team.",
     highlights: [
       "OpenAI-driven classification wired into the HubSpot lead pipeline",
       "Removed 100% of manual lead triage for the sales team",
     ],
     stack: ["Node.js", "OpenAI API", "Webhooks"],
-  },
-  {
-    name: "Client Onboarding Pipelines",
-    category: "Process Automation",
-    year: "2023",
-    description:
-      "Cross-team automations for client onboarding and offboarding, coordinating handoffs across sales, accounts, design, and development to reduce friction and rework.",
-    highlights: [
-      "Automated multi-team notification sync",
-      "Removed manual handoff friction between departments",
-    ],
-    stack: ["Node.js", "Automation", "Webhooks"],
-  },
-  {
-    name: "Client Web Applications",
-    category: "Web · Agency",
-    year: "2022–2024",
-    description:
-      "Web applications for SMB and enterprise clients built in Next.js with third-party API integrations, scoped directly with stakeholders.",
-    highlights: [
-      "Requirements scoped directly with stakeholders",
-      "Business needs translated into shippable technical solutions",
-    ],
-    stack: ["Next.js", "JavaScript", "REST APIs"],
   },
 ];
 
@@ -151,30 +171,42 @@ export type TimelineEntry = {
 
 export const journey: TimelineEntry[] = [
   {
-    role: "Full Stack Engineer",
-    org: "Universe Money Transfer",
+    role: "Independent Software Developer",
+    org: "Self-employed",
+    location: "Calgary, AB",
+    period: "Jun 2026 – Present",
+    tag: "Current",
+    points: [
+      "Building and deploying a marketing website for D-MAC Life Safety Inc., a Calgary fire, life safety and security contractor, working directly with the owner in review rounds and shipping on Vercel.",
+      "Built a bank statement review tool (Next.js, TypeScript, PostgreSQL, Drizzle) that flags large deposits and uses an LLM with schema-validated structured output to categorize them, routing invalid or low-confidence results to human review.",
+      "Designed an append-only schema for an auditable history of AI suggestions and reviewer decisions, with idempotent ingestion, a concurrency test and an evaluation harness for AI accuracy.",
+    ],
+  },
+  {
+    role: "Full Stack Software Engineer",
+    org: "Universe Money Transfer (FINTRAC-registered MSB)",
     location: "Calgary, AB",
     period: "Feb 2024 – May 2026",
     tag: "Fintech",
     points: [
-      "Built the transaction reconciliation engine for Interac e-Transfer where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling, and partial-match resolution against live money movement.",
-      "Owned a regulated Canadian remittance platform across the full lifecycle, from solution design and estimation through deployment, production monitoring, and iteration.",
-      "Architected the PostgreSQL data layer on a serverless Google Cloud and Firebase backend (Cloud Functions, Auth, FCM), supporting real-time transaction state and auditable records for compliance review.",
-      "Built a full KYC/AML onboarding pipeline via Sumsub, plus 2FA and end-to-end encryption, to meet Canadian financial regulatory requirements.",
-      "Shipped to iOS, Android, and web from a single codebase, including release management, store submissions, and post-release troubleshooting.",
+      "Owned the remittance platform end to end, from solution design and estimation through deployment, production monitoring and iteration, in TypeScript, Node.js, PostgreSQL and Google Cloud.",
+      "Built the Interac e-Transfer reconciliation engine where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling and partial-match resolution against live money movement.",
+      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, end-to-end encryption and audit records kept for FINTRAC compliance review.",
+      "Designed the PostgreSQL schemas and data layer on a serverless GCP and Firebase backend (Cloud Functions, Auth, FCM) to track real-time transaction state.",
+      "Shipped to iOS, Android and web from one Flutter codebase, owning CI/CD, release management and app store submissions.",
+      "Caught and fixed a silent payment-matching bug in AI-generated code: a regex that failed to mark e-Transfers as paid when the memo had extra text.",
     ],
   },
   {
-    role: "Full Stack Engineer",
+    role: "Full Stack Software Engineer",
     org: "GrowME Marketing",
     location: "Calgary, AB",
     period: "Jan 2022 – Feb 2024",
-    tag: "Full-time",
+    tag: "Agency",
     points: [
-      "Shipped a production Gen AI integration: a Node.js service on the OpenAI API that classifies and filters inbound HubSpot leads, removing 100% of manual lead review for the sales team.",
-      "Delivered web applications for SMB and enterprise clients in Next.js with third-party API integrations, scoping requirements directly with stakeholders.",
-      "Designed cross-team automations for client onboarding and offboarding across sales, accounts, design, and development.",
-      "Administered client infrastructure: Google Workspace, Cloudflare and DNS configuration (SPF/DMARC), backups, and Linux server hosting.",
+      "Shipped a production AI integration: a Node.js service on the OpenAI API that classifies and filters every inbound HubSpot lead, removing 100% of manual lead review for the sales team.",
+      "Delivered Next.js and React web apps with third-party API and webhook integrations for SMB and enterprise clients, scoping requirements directly with non-technical stakeholders.",
+      "Ran hosting and infrastructure for client sites: Linux servers, Cloudflare and DNS (SPF/DMARC), backups and Google Workspace administration.",
     ],
   },
   {

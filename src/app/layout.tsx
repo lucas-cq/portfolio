@@ -13,39 +13,42 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Lucas Cummings · Full Stack Engineer",
+  title: "Lucas Cummings · Software Engineer",
   description:
-    "Full stack engineer, 4+ years shipping production software end to end. Owned a regulated Canadian fintech platform from architecture through APIs, cloud, security, and release. TypeScript, Node.js, React, PostgreSQL, GCP.",
+    "Full stack developer with 4+ years shipping TypeScript, Node.js, and React products to production. Owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, plus a production OpenAI LLM integration.",
   keywords: [
     "Lucas Cummings",
-    "Full Stack Engineer",
+    "Software Engineer",
+    "Full Stack Developer",
     "TypeScript",
     "React",
     "Next.js",
     "Node.js",
     "PostgreSQL",
+    "Drizzle ORM",
     "Google Cloud",
-    "Gen AI",
     "OpenAI API",
+    "LLM",
     "Flutter",
     "Fintech",
+    "FINTRAC",
     "Payments",
     "Calgary",
     "Remote Canada",
   ],
   authors: [{ name: "Lucas Cummings" }],
   openGraph: {
-    title: "Lucas Cummings · Full Stack Engineer",
+    title: "Lucas Cummings · Software Engineer",
     description:
-      "Full stack engineer building fintech and web products across TypeScript, React, Next.js, Node.js, and PostgreSQL.",
+      "Software engineer building fintech and AI products across TypeScript, Node.js, React, and PostgreSQL.",
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lucas Cummings · Full Stack Engineer",
+    title: "Lucas Cummings · Software Engineer",
     description:
-      "Full stack engineer building fintech and web products across TypeScript, React, Next.js, Node.js, and PostgreSQL.",
+      "Software engineer building fintech and AI products across TypeScript, Node.js, React, and PostgreSQL.",
   },
 };
 
