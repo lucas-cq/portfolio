@@ -165,11 +165,39 @@ export type TimelineEntry = {
   org: string;
   location: string;
   period: string;
-  points: string[];
+  points: TimelinePoint[];
   tag: string;
 };
 
+/**
+ * A bullet is either plain text, or text with a single inline link.
+ * (Split into parts because this is a .ts module and can't hold JSX.)
+ */
+export type TimelinePoint =
+  | string
+  | {
+      before?: string;
+      link: { href: string; text: string };
+      after?: string;
+    };
+
 export const journey: TimelineEntry[] = [
+  {
+    role: "Founder",
+    org: "Strobe",
+    location: "Calgary, AB",
+    period: "Nov 2026 – Present",
+    tag: "Founder",
+    points: [
+      {
+        before: "Building Strobe, ",
+        link: { href: "https://strobehq.com/", text: "fire inspection software" },
+        after:
+          " for Alberta fire and life safety contractors: inspections, reporting and quoting in one app.",
+      },
+      "Designed and launched the marketing site on Next.js and Vercel.",
+    ],
+  },
   {
     role: "Independent Software Developer",
     org: "Self-employed",
@@ -183,7 +211,7 @@ export const journey: TimelineEntry[] = [
     ],
   },
   {
-    role: "Full Stack Software Engineer",
+    role: "Software Engineer",
     org: "Universe Money Transfer (FINTRAC-registered MSB)",
     location: "Calgary, AB",
     period: "Feb 2024 – May 2026",
@@ -198,7 +226,7 @@ export const journey: TimelineEntry[] = [
     ],
   },
   {
-    role: "Full Stack Software Engineer",
+    role: "Software Engineer",
     org: "GrowME Marketing",
     location: "Calgary, AB",
     period: "Jan 2022 – Feb 2024",

@@ -46,10 +46,28 @@ export default function Journey() {
                   {entry.org} · {entry.location}
                 </p>
                 <ul className="mt-4 space-y-2">
-                  {entry.points.map((p) => (
-                    <li key={p} className="flex gap-2.5 text-sm leading-relaxed text-muted">
+                  {entry.points.map((p, pi) => (
+                    <li
+                      key={typeof p === "string" ? p : p.link.href + pi}
+                      className="flex gap-2.5 text-sm leading-relaxed text-muted"
+                    >
                       <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent/70" />
-                      {p}
+                      {typeof p === "string" ? (
+                        p
+                      ) : (
+                        <span>
+                          {p.before}
+                          <a
+                            href={p.link.href}
+                            target="_blank"
+                            rel="noopener"
+                            className="text-accent underline decoration-accent/40 underline-offset-2 transition-colors hover:text-accent-bright hover:decoration-accent"
+                          >
+                            {p.link.text}
+                          </a>
+                          {p.after}
+                        </span>
+                      )}
                     </li>
                   ))}
                 </ul>
