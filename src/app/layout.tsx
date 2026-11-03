@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { siteUrl } from "@/lib/data";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -13,6 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
+  alternates: { canonical: "/" },
   title: "Lucas Cummings · Software Engineer",
   description:
     "Full stack developer with 4+ years shipping TypeScript, Node.js, and React products to production. Owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, plus a production OpenAI LLM integration.",
@@ -41,6 +44,7 @@ export const metadata: Metadata = {
     title: "Lucas Cummings · Software Engineer",
     description:
       "Software engineer building fintech and AI products across TypeScript, Node.js, React, and PostgreSQL.",
+    url: siteUrl,
     type: "website",
     locale: "en_CA",
   },

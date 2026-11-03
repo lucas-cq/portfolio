@@ -1,3 +1,6 @@
+// Canonical production origin (Vercel + lucascummings.ca).
+export const siteUrl = "https://lucascummings.ca";
+
 export const profile = {
   name: "Lucas Cummings",
   handle: "lucasCummings",
