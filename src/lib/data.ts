@@ -3,11 +3,9 @@ export const siteUrl = "https://lucascummings.ca";
 
 export const profile = {
   name: "Lucas Cummings",
-  handle: "lucasCummings",
   role: "Software Engineer",
   location: "Calgary, AB",
-  email: "lucas.cummings024@gmail.com",
-  phone: "(368) 399-1591",
+  email: "hello@lucascummings.ca",
   availability: "Open to roles in Calgary or fully remote across Canada",
   summary:
     "I ship TypeScript, Node.js, and React products to production. I owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, and shipped a production OpenAI LLM integration. I'm comfortable working directly with clients and non-technical stakeholders.",
@@ -16,7 +14,7 @@ export const profile = {
 export const socials = [
   { label: "GitHub", href: "https://github.com/lucas-cq", handle: "@lucas-cq" },
   { label: "LinkedIn", href: "https://linkedin.com/in/lucas-cummings", handle: "in/lucas-cummings" },
-  { label: "Email", href: "mailto:lucas.cummings024@gmail.com", handle: "lucas.cummings024@gmail.com" },
+  { label: "Email", href: "mailto:hello@lucascummings.ca", handle: "hello@lucascummings.ca" },
 ];
 
 export const navLinks = [

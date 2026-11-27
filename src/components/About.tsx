@@ -5,8 +5,8 @@ import Reveal, { SectionHeading } from "./Reveal";
 import { profile } from "@/lib/data";
 
 const facts = [
-  { key: "based_in", value: "Calgary, AB, born & raised" },
-  { key: "crew", value: "my wife & our dog, Benji" },
+  { key: "based_in", value: "Calgary, AB" },
+  { key: "currently", value: "building Strobe" },
   { key: "focus", value: "shipping real products end to end" },
 ];
 
@@ -53,9 +53,11 @@ export default function About() {
             fintech platform from an empty repo to the App Store.
           </p>
           <p className="mt-5 text-lg leading-relaxed text-muted">
-            When I&apos;m not building, you&apos;ll find me somewhere around Calgary
-            with my <span className="text-foreground">wife</span> and our dog,{" "}
-            <span className="text-accent">Benji</span>.
+            These days I&apos;m building{" "}
+            <span className="text-foreground">Strobe</span>, fire inspection
+            software for Alberta contractors. I like problems where the details
+            actually matter: money movement, compliance, audit trails. Getting
+            those wrong is expensive, so I tend to over-test the boring parts.
           </p>
 
           {/* Code-style fact block */}
