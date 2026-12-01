@@ -41,20 +41,11 @@ export const metadata: Metadata = {
     description:
       "Software engineer in Calgary. Builder of Strobe, fire alarm inspection software, and a FINTRAC-registered remittance platform.",
     url: siteUrl,
-    images: [
-      {
-        url: "/strobe/strobe-deadlines.v2.webp",
-        width: 1440,
-        height: 900,
-        alt: "Lucas Cummings, Software Engineer, Calgary",
-      },
-    ],
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    images: ["/strobe/strobe-deadlines.v2.webp"],
     title: "Lucas Cummings · Software Engineer in Calgary",
     description:
       "Software engineer in Calgary. Builder of Strobe, fire alarm inspection software, and a FINTRAC-registered remittance platform.",
