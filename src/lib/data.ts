@@ -148,7 +148,7 @@ export const projects: Project[] = [
     ],
     links: [
       { label: "strobehq.com", href: "https://strobehq.com/" },
-      { label: "How it works", href: "https://strobehq.com/#product" },
+      { label: "How it works", href: "https://strobehq.com/#how-it-works" },
     ],
   },
   {
