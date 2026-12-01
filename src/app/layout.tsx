@@ -1,24 +1,20 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { IBM_Plex_Sans } from "next/font/google";
 import "./globals.css";
 import { siteUrl } from "@/lib/data";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const plexSans = IBM_Plex_Sans({
+  variable: "--font-plex-sans",
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   alternates: { canonical: "/" },
-  title: "Lucas Cummings · Software Engineer",
+  title: "Lucas Cummings · Software Engineer in Calgary",
   description:
-    "Full stack developer with 4+ years shipping TypeScript, Node.js, and React products to production. Owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, plus a production OpenAI LLM integration.",
+    "Software engineer in Calgary. Builder of Strobe, fire alarm inspection software, and a FINTRAC-registered remittance platform.",
   keywords: [
     "Lucas Cummings",
     "Software Engineer",
@@ -41,23 +37,32 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Lucas Cummings" }],
   openGraph: {
-    title: "Lucas Cummings · Software Engineer",
+    title: "Lucas Cummings · Software Engineer in Calgary",
     description:
-      "Software engineer building fintech and AI products across TypeScript, Node.js, React, and PostgreSQL.",
+      "Software engineer in Calgary. Builder of Strobe, fire alarm inspection software, and a FINTRAC-registered remittance platform.",
     url: siteUrl,
+    images: [
+      {
+        url: "/strobe/strobe-deadlines.v2.webp",
+        width: 1440,
+        height: 900,
+        alt: "Lucas Cummings, Software Engineer, Calgary",
+      },
+    ],
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Lucas Cummings · Software Engineer",
+    images: ["/strobe/strobe-deadlines.v2.webp"],
+    title: "Lucas Cummings · Software Engineer in Calgary",
     description:
-      "Software engineer building fintech and AI products across TypeScript, Node.js, React, and PostgreSQL.",
+      "Software engineer in Calgary. Builder of Strobe, fire alarm inspection software, and a FINTRAC-registered remittance platform.",
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b0b0d",
+  themeColor: "#f7f5f0",
 };
 
 export default function RootLayout({
@@ -68,7 +73,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${plexSans.variable} h-full antialiased`}
     >
       <body className="min-h-full">{children}</body>
     </html>

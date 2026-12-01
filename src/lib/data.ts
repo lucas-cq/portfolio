@@ -6,9 +6,8 @@ export const profile = {
   role: "Software Engineer",
   location: "Calgary, AB",
   email: "hello@lucascummings.ca",
-  availability: "Open to roles in Calgary or fully remote across Canada",
-  summary:
-    "I ship TypeScript, Node.js, and React products to production. I owned a FINTRAC-registered Canadian remittance platform end to end, including KYC/AML onboarding and Interac e-Transfer reconciliation, and shipped a production OpenAI LLM integration. I'm comfortable working directly with clients and non-technical stakeholders.",
+  heroLead:
+    "Software engineer in Calgary. I build products end to end, from the database to the App Store.",
 };
 
 export const socials = [
@@ -18,146 +17,180 @@ export const socials = [
 ];
 
 export const navLinks = [
-  { label: "about", href: "#about" },
-  { label: "projects", href: "#projects" },
-  { label: "skills", href: "#skills" },
-  { label: "journey", href: "#journey" },
+  { label: "Work", href: "#work" },
+  { label: "About", href: "#about" },
+  { label: "Experience", href: "#experience" },
 ];
 
-export type SkillGroup = {
-  key: string;
-  label: string;
-  items: string[];
-};
+export type SkillGroup = { label: string; items: string[] };
 
-// Mirrors the resume's groups, ordered so each row of the grid holds
-// similarly sized cards (large row first, then the shorter ones).
+// 37 items. Every Strobe entry was checked against the monorepo's package.json files.
 export const skills: SkillGroup[] = [
+  { label: "Languages", items: ["TypeScript", "JavaScript", "SQL", "Dart"] },
   {
-    key: "cloud-devops",
-    label: "Cloud & DevOps",
-    items: [
-      "Google Cloud Platform",
-      "Cloud Functions",
-      "Vercel",
-      "Linux",
-      "Cloudflare",
-      "DNS",
-      "CI/CD",
-      "Git / GitHub",
-      "Vitest",
-    ],
+    label: "Frontend and mobile",
+    items: ["React", "Next.js", "React Native", "Flutter"],
   },
   {
-    key: "fintech-compliance",
-    label: "Fintech & Compliance",
-    items: [
-      "FINTRAC MSB compliance",
-      "KYC/AML (Sumsub)",
-      "Interac e-Transfer",
-      "payment reconciliation",
-      "2FA",
-      "encryption",
-      "audit trails",
-    ],
-  },
-  {
-    key: "ai",
-    label: "AI",
-    items: [
-      "OpenAI API (production)",
-      "LLM classification",
-      "structured output",
-      "AI evaluation",
-      "Claude Code",
-    ],
-  },
-  {
-    key: "backend-data",
-    label: "Backend & Data",
+    label: "Backend and data",
     items: [
       "Node.js",
+      "Hono",
+      "PostgreSQL",
+      "Drizzle",
+      "pg-boss",
       "REST APIs",
       "webhooks",
-      "PostgreSQL",
-      "database schema design",
-      "Drizzle ORM",
       "Firebase",
     ],
   },
+  { label: "Offline and sync", items: ["PowerSync", "offline-first data"] },
   {
-    key: "languages",
-    label: "Languages",
-    items: ["TypeScript", "JavaScript", "SQL", "Dart"],
+    label: "Cloud and DevOps",
+    items: [
+      "Google Cloud (Cloud Run, Cloud SQL, Cloud Storage)",
+      "Docker",
+      "Vercel",
+      "GitHub Actions",
+      "Cloudflare",
+      "Linux",
+      "DNS",
+      "Sentry",
+    ],
   },
   {
-    key: "frontend-mobile",
-    label: "Frontend & Mobile",
-    items: ["React", "Next.js", "Flutter (iOS, Android, web)"],
+    label: "Payments and compliance",
+    items: [
+      "Stripe Billing",
+      "FINTRAC MSB compliance",
+      "KYC/AML (Sumsub)",
+      "Interac e-Transfer reconciliation",
+      "audit trails",
+    ],
+  },
+  { label: "Testing", items: ["Vitest", "Playwright"] },
+  {
+    label: "AI",
+    items: [
+      "OpenAI API in production",
+      "structured output",
+      "evaluation",
+      "Claude Code",
+    ],
   },
 ];
 
+export type Shot = {
+  src: string;
+  alt: string;
+  width: number;
+  height: number;
+};
+
+export type ProjectLink = { label: string; href: string };
+
 export type Project = {
   name: string;
-  category: string;
-  year: string;
-  description: string;
-  highlights: string[];
-  stack: string[];
-  featured?: boolean;
+  label: string;
+  subtitle?: string;
+  intro: string;
+  bullets: string[];
+  tags: string[];
+  links?: ProjectLink[];
+  size: "featured" | "large" | "small";
+};
+
+export const strobeShots = {
+  phone: {
+    src: "/strobe/strobe-inspection.v2.webp",
+    alt: "Strobe phone app during a fire alarm inspection, devices passing",
+    width: 780,
+    height: 1688,
+  } satisfies Shot,
+  deadlines: {
+    src: "/strobe/strobe-deadlines.v2.webp",
+    alt: "Strobe office web app showing fire department filing deadlines by city",
+    width: 1560,
+    height: 1140,
+  } satisfies Shot,
+  report: {
+    src: "/strobe/strobe-report.v2.webp",
+    alt: "A CAN/ULC-S536 fire alarm inspection report in Strobe, signed and issued as a PDF",
+    width: 1600,
+    height: 1200,
+  } satisfies Shot,
 };
 
 export const projects: Project[] = [
   {
-    name: "Universe Money Transfer",
-    category: "Fintech · Remittance Platform",
-    year: "2024–2026",
-    featured: true,
-    description:
-      "A FINTRAC-registered Canadian money services business shipped to iOS, Android, and web from one Flutter codebase. I owned the platform end to end, from solution design and estimation through deployment, production monitoring, and iteration.",
-    highlights: [
-      "Built the Interac e-Transfer reconciliation engine where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling, and partial-match resolution against live money movement.",
-      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, encryption, and audit records kept for FINTRAC compliance review.",
-      "Designed the PostgreSQL schemas and data layer on a serverless GCP and Firebase backend (Cloud Functions, Auth, FCM) to track real-time transaction state.",
-      "Caught and fixed a silent payment-matching bug in AI-generated code: a regex that failed to mark e-Transfers as paid when the memo had extra text.",
+    name: "Strobe",
+    label: "Founder, since November 2026",
+    subtitle: "Fire alarm inspection software for Canadian contractors",
+    size: "featured",
+    intro:
+      "Fire alarm techs still inspect buildings with clipboards and spreadsheets, then retype everything into a report. Strobe does the inspection on a phone, builds the CAN/ULC-S536 report, quotes the repairs and tracks each city's filing deadline.",
+    bullets: [
+      "Built a phone app for techs (React Native and Expo) and a web app for the office (Next.js) in one TypeScript monorepo on pnpm and Turborepo, sharing the business rules.",
+      "Made it offline-first with PowerSync. Techs work in basements with no signal, and everything syncs when they're back, with the server deciding what each account is allowed to change.",
+      "Generates S536 inspection reports as PDFs from a Docker worker on Google Cloud. Customer data is stored in Canada (Toronto).",
+      "Wrote a deadline engine for 7 Alberta fire departments' reporting rules: calendar days vs Alberta business days, stop conditions, and email drafts. It's built from each city's published documents and rules confirmed by email with the fire departments.",
+      "Built Stripe subscription billing with volume pricing and a 30-day trial with no card. Read-only mode is enforced on the server and on phones that are offline.",
+      "Covered it with 1,700+ automated tests across the API, sync, web and phone, plus Playwright end-to-end runs in CI.",
     ],
-    stack: ["TypeScript", "Node.js", "PostgreSQL", "Flutter", "GCP", "Firebase", "Sumsub"],
+    tags: [
+      "TypeScript",
+      "React Native",
+      "Next.js",
+      "PowerSync",
+      "PostgreSQL",
+      "Google Cloud",
+      "Stripe",
+    ],
+    links: [
+      { label: "strobehq.com", href: "https://strobehq.com/" },
+      { label: "How it works", href: "https://strobehq.com/#product" },
+    ],
+  },
+  {
+    name: "Universe Money Transfer",
+    label: "Software engineer, 2024 to 2026",
+    subtitle: "A FINTRAC-registered Canadian remittance platform",
+    size: "large",
+    intro:
+      "A FINTRAC-registered money services business shipped to iOS, Android and web from one Flutter codebase. I owned the platform end to end, from solution design and estimation through deployment, production monitoring and iteration.",
+    bullets: [
+      "Built the Interac e-Transfer reconciliation engine where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling and partial-match resolution against live money movement.",
+      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, encryption in transit and at rest, and audit records kept for FINTRAC compliance review.",
+      "Designed the PostgreSQL schemas and data layer on a serverless Google Cloud and Firebase backend (Cloud Functions, Auth, FCM) to track real-time transaction state.",
+    ],
+    tags: ["TypeScript", "Node.js", "PostgreSQL", "Flutter", "Google Cloud", "Sumsub"],
   },
   {
     name: "Bank Statement Review Tool",
-    category: "AI · Data",
-    year: "2026",
-    description:
+    label: "2026",
+    size: "small",
+    intro:
       "A review tool that flags large deposits and uses an LLM with schema-validated structured output to categorize them, routing invalid or low-confidence results to human review.",
-    highlights: [
-      "Append-only schema giving an auditable history of AI suggestions and reviewer decisions",
-      "Idempotent ingestion, a concurrency test, and an evaluation harness for AI accuracy",
-    ],
-    stack: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "OpenAI API"],
+    bullets: [],
+    tags: ["Next.js", "TypeScript", "PostgreSQL", "Drizzle", "OpenAI API"],
   },
   {
     name: "D-MAC Life Safety",
-    category: "Client · Web",
-    year: "2026",
-    description:
-      "A marketing site for a Calgary fire, life safety, and security contractor, built and deployed working directly with the owner through review rounds.",
-    highlights: [
-      "Scoped and iterated directly with a non-technical owner",
-      "Shipped on Vercel",
-    ],
-    stack: ["Next.js", "TypeScript", "Vercel"],
+    label: "2026",
+    size: "small",
+    intro:
+      "A marketing site for a Calgary fire, life safety and security contractor, built and deployed working directly with the owner through review rounds.",
+    bullets: [],
+    tags: ["Next.js", "TypeScript", "Vercel"],
   },
   {
     name: "AI Lead Classifier",
-    category: "AI · Automation",
-    year: "2023",
-    description:
+    label: "2023",
+    size: "small",
+    intro:
       "A production AI integration: a Node.js service on the OpenAI API that classifies and filters every inbound HubSpot lead, removing 100% of manual lead review for the sales team.",
-    highlights: [
-      "OpenAI-driven classification wired into the HubSpot lead pipeline",
-      "Removed 100% of manual lead triage for the sales team",
-    ],
-    stack: ["Node.js", "OpenAI API", "Webhooks"],
+    bullets: [],
+    tags: ["Node.js", "OpenAI API", "Webhooks"],
   },
 ];
 
@@ -185,30 +218,31 @@ export type TimelinePoint =
 export const journey: TimelineEntry[] = [
   {
     role: "Founder",
-    org: "Strobe",
+    org: "Strobe Labs Inc.",
     location: "Calgary, AB",
     period: "Nov 2026 – Present",
-    tag: "Founder",
+    tag: "Current",
     points: [
       {
-        before: "Building Strobe, ",
+        before: "Building ",
         link: { href: "https://strobehq.com/", text: "fire inspection software" },
         after:
-          " for Alberta fire and life safety contractors: inspections, reporting and quoting in one app.",
+          " for Alberta fire alarm contractors: a React Native app for techs and a Next.js app for the office, offline-first with PowerSync so inspections keep working in basements with no signal.",
       },
-      "Designed and launched the marketing site on Next.js and Vercel.",
+      "Generate CAN/ULC-S536 reports as PDFs from a Docker worker on Google Cloud, and wrote the deadline engine covering 7 Alberta fire departments' filing rules.",
+      "Built Stripe subscription billing with a 30-day trial, and incorporated and run the company.",
     ],
   },
   {
     role: "Independent Software Developer",
     org: "Self-employed",
     location: "Calgary, AB",
-    period: "Jun 2026 – Present",
-    tag: "Current",
+    period: "Jun 2026 – Nov 2026",
+    tag: "Contract",
     points: [
-      "Building and deploying a marketing website for D-MAC Life Safety Inc., a Calgary fire, life safety and security contractor, working directly with the owner in review rounds and shipping on Vercel.",
       "Built a bank statement review tool (Next.js, TypeScript, PostgreSQL, Drizzle) that flags large deposits and uses an LLM with schema-validated structured output to categorize them, routing invalid or low-confidence results to human review.",
       "Designed an append-only schema for an auditable history of AI suggestions and reviewer decisions, with idempotent ingestion, a concurrency test and an evaluation harness for AI accuracy.",
+      "Built and deployed a marketing website for D-MAC Life Safety Inc., working directly with the owner in review rounds and shipping on Vercel.",
     ],
   },
   {
@@ -220,7 +254,7 @@ export const journey: TimelineEntry[] = [
     points: [
       "Owned the remittance platform end to end, from solution design and estimation through deployment, production monitoring and iteration, in TypeScript, Node.js, PostgreSQL and Google Cloud.",
       "Built the Interac e-Transfer reconciliation engine where no direct API existed at our scale: idempotent matching, duplicate detection, retry handling and partial-match resolution against live money movement.",
-      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, end-to-end encryption and audit records kept for FINTRAC compliance review.",
+      "Integrated Sumsub KYC/AML verification into onboarding so every customer cleared identity checks before sending money, with 2FA, encryption in transit and at rest, and audit records kept for FINTRAC compliance review.",
       "Designed the PostgreSQL schemas and data layer on a serverless GCP and Firebase backend (Cloud Functions, Auth, FCM) to track real-time transaction state.",
       "Shipped to iOS, Android and web from one Flutter codebase, owning CI/CD, release management and app store submissions.",
       "Caught and fixed a silent payment-matching bug in AI-generated code: a regex that failed to mark e-Transfers as paid when the memo had extra text.",
@@ -244,14 +278,6 @@ export const journey: TimelineEntry[] = [
     location: "Calgary, AB",
     period: "2022",
     tag: "Education",
-    points: [
-      "Graduated the SAIT Web Developer program with Honours.",
-    ],
+    points: ["Graduated the SAIT Web Developer program with Honours."],
   },
-];
-
-export const stats = [
-  { value: "4+", label: "Years in production" },
-  { value: "3", label: "Platforms shipped" },
-  { value: "100%", label: "Lifecycle ownership" },
 ];

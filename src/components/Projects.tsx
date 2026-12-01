@@ -1,101 +1,109 @@
-"use client";
+import Image from "next/image";
+import { SectionHeading } from "./Reveal";
+import { projects, strobeShots, type Project } from "@/lib/data";
 
-import { motion } from "framer-motion";
-import Reveal, { SectionHeading } from "./Reveal";
-import { projects, type Project } from "@/lib/data";
+function Meta({ project }: { project: Project }) {
+  return <p className="mt-1.5 text-base text-muted">{project.label}</p>;
+}
 
-const ease = [0.22, 1, 0.36, 1] as const;
+function Tech({ tags }: { tags: string[] }) {
+  return <p className="mt-6 text-base text-muted">{tags.join(", ")}</p>;
+}
 
-function StackTags({ stack }: { stack: string[] }) {
+function Bullets({ items }: { items: string[] }) {
   return (
-    <div className="flex flex-wrap gap-1.5">
-      {stack.map((s) => (
-        <span
-          key={s}
-          className="rounded-md border border-border bg-background/50 px-2 py-0.5 font-mono text-[11px] text-muted"
-        >
-          {s}
-        </span>
+    <ul className="mt-6 space-y-2.5">
+      {items.map((b) => (
+        <li key={b} className="flex gap-3 text-[17px] text-muted">
+          <span aria-hidden="true" className="mt-[0.7em] h-1 w-1 shrink-0 rounded-full bg-foreground" />
+          <span className="max-w-[65ch]">{b}</span>
+        </li>
       ))}
-    </div>
+    </ul>
   );
 }
 
-function FeaturedCard({ project }: { project: Project }) {
+function Links({ project }: { project: Project }) {
+  if (!project.links?.length) return null;
   return (
-    <Reveal className="group relative overflow-hidden rounded-3xl border border-border bg-surface p-px">
-      <div className="glow-radial pointer-events-none absolute -right-20 -top-20 h-72 w-72 opacity-50 transition-opacity duration-500 group-hover:opacity-90" />
-      <div className="relative rounded-[calc(1.5rem-1px)] bg-background-soft p-7 sm:p-9">
-        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <span className="rounded-full border border-accent/30 bg-accent/10 px-3 py-1 font-mono text-xs text-accent">
-            ★ Featured
-          </span>
-          <span className="font-mono text-xs text-muted-soft">{project.year}</span>
-        </div>
-
-        <p className="font-mono text-sm text-accent">{project.category}</p>
-        <h3 className="mt-2 text-2xl font-bold text-foreground sm:text-3xl">{project.name}</h3>
-        <p className="mt-4 max-w-2xl leading-relaxed text-muted">{project.description}</p>
-
-        <ul className="mt-6 grid gap-2.5 sm:grid-cols-2">
-          {project.highlights.map((h) => (
-            <li key={h} className="flex gap-2.5 text-sm leading-relaxed text-muted">
-              <span className="mt-2 h-1 w-1 shrink-0 rounded-full bg-accent" />
-              {h}
-            </li>
-          ))}
-        </ul>
-
-        <div className="mt-7">
-          <StackTags stack={project.stack} />
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
-function ProjectCard({ project, i }: { project: Project; i: number }) {
-  return (
-    <motion.article
-      initial={{ opacity: 0, y: 28 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: "-60px" }}
-      transition={{ duration: 0.55, ease, delay: i * 0.08 }}
-      className="card-hover group flex flex-col rounded-2xl border border-border bg-surface p-6"
-    >
-      <div className="mb-4 flex items-center justify-between">
-        <p className="font-mono text-xs text-accent">{project.category}</p>
-        <span className="font-mono text-xs text-muted-soft">{project.year}</span>
-      </div>
-      <h3 className="text-xl font-bold text-foreground transition-colors group-hover:text-accent">
-        {project.name}
-      </h3>
-      <p className="mt-3 flex-1 text-sm leading-relaxed text-muted">{project.description}</p>
-      <div className="mt-5">
-        <StackTags stack={project.stack} />
-      </div>
-    </motion.article>
+    <p className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-base">
+      {project.links.map((l) => (
+        <a key={l.href} href={l.href} target="_blank" rel="noopener" className="underline underline-offset-2">
+          {l.label}
+        </a>
+      ))}
+    </p>
   );
 }
 
 export default function Projects() {
-  const featured = projects.find((p) => p.featured);
-  const rest = projects.filter((p) => !p.featured);
+  const featured = projects.find((p) => p.size === "featured");
+  const large = projects.filter((p) => p.size === "large");
+  const small = projects.filter((p) => p.size === "small");
 
   return (
-    <section
-      id="projects"
-      className="relative mx-auto max-w-6xl scroll-mt-24 px-5 py-16 sm:px-8 sm:py-24"
-    >
-      <SectionHeading index="02" kicker="selected work" title="Things I've built" />
+    <section id="work" className="mx-auto max-w-5xl scroll-mt-20 px-6 py-16 sm:py-20">
+      <SectionHeading title="Things I've built" />
 
-      <div className="space-y-6">
-        {featured && <FeaturedCard project={featured} />}
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-          {rest.map((p, i) => (
-            <ProjectCard key={p.name} project={p} i={i} />
-          ))}
-        </div>
+      {featured ? (
+        <article id="strobe" className="scroll-mt-20">
+          <h3 className="text-[26px]">{featured.name}</h3>
+          <Meta project={featured} />
+          {featured.subtitle ? (
+            <p className="mt-3 max-w-[65ch] text-lg">{featured.subtitle}</p>
+          ) : null}
+          <p className="mt-4 max-w-[65ch] text-[17px] text-muted">{featured.intro}</p>
+
+          {/* Web shot full width, then phone and bullets side by side: no dead space */}
+          <Image
+            src={strobeShots.report.src}
+            alt={strobeShots.report.alt}
+            width={strobeShots.report.width}
+            height={strobeShots.report.height}
+            loading="lazy"
+            sizes="(max-width: 1024px) 88vw, 880px"
+            className="mt-8 h-auto w-full rounded-lg border border-rule"
+          />
+
+          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-[240px_1fr] sm:gap-10">
+            <Image
+              src={strobeShots.phone.src}
+              alt={strobeShots.phone.alt}
+              width={strobeShots.phone.width}
+              height={strobeShots.phone.height}
+              loading="lazy"
+              sizes="(max-width: 640px) 70vw, 240px"
+              className="h-auto w-full rounded-lg border border-rule"
+            />
+            <div>
+              <Bullets items={featured.bullets} />
+              <Tech tags={featured.tags} />
+              <Links project={featured} />
+            </div>
+          </div>
+        </article>
+      ) : null}
+
+      {large.map((p) => (
+        <article key={p.name} className="mt-14 border-t border-rule pt-14">
+          <h3 className="text-[26px]">{p.name}</h3>
+          <Meta project={p} />
+          {p.subtitle ? <p className="mt-3 max-w-[65ch] text-lg">{p.subtitle}</p> : null}
+          <p className="mt-4 max-w-[65ch] text-[17px] text-muted">{p.intro}</p>
+          <Bullets items={p.bullets} />
+          <Tech tags={p.tags} />
+        </article>
+      ))}
+
+      <div className="mt-14 grid grid-cols-1 gap-10 border-t border-rule pt-14 md:grid-cols-3">
+        {small.map((p) => (
+          <article key={p.name}>
+            <h3 className="text-xl">{p.name}</h3>
+            <Meta project={p} />
+            <p className="mt-3 text-[17px] text-muted">{p.intro}</p>
+            <p className="mt-4 text-base text-muted">{p.tags.join(", ")}</p>
+          </article>
+        ))}
       </div>
     </section>
   );
